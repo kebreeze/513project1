@@ -1,0 +1,548 @@
+                                 Net Income Per Capita EURO and ASIA Regions 1970-1979                                 1
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                   Analysis Variable : INCOME Adjusted net national income per capita (current US$)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            3      25370.00     359100.00        599.25      24980.00        24980.00      25070.00        26060.00
+
+ EUU            3      22100.00     270000.00        519.62      21800.00        21800.00      21800.00        22700.00
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS              26060.00       1080.00
+
+                                        EUU              22700.00        900.00
+                                        ---------------------------------------
+
+
+                                 Net Income Per Capita EURO and ASIA Regions 1980-1999                                 2
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                   Analysis Variable : INCOME Adjusted net national income per capita (current US$)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5      28130.00    1073250.00       1035.98      27050.00        27140.00      28130.00        29120.00
+
+ EUU            5      24500.00     810000.00        900.00      23600.00        23600.00      24500.00        25400.00
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS              29210.00       2160.00
+
+                                        EUU              25400.00       1800.00
+                                        ---------------------------------------
+
+
+                                 Net Income Per Capita EURO and ASIA Regions 2000-2018                                 3
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                   Analysis Variable : INCOME Adjusted net national income per capita (current US$)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            6      31925.00    1572750.00       1254.09      30200.00        31190.00      31775.00        33260.00
+
+ EUU            6      27800.00    1188000.00       1089.95      26300.00        27200.00      27650.00        29000.00
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS              33350.00       3150.00
+
+                                        EUU              29000.00       2700.00
+                                        ---------------------------------------
+
+
+                                CO2 Emmisions per Capita EURO and ASIA Regions 1960-1979                               4
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                            Analysis Variable : CO2 CO2 emissions (metric tons per capita)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5         10.02          0.33          0.58          9.20            9.73         10.19           10.26
+
+ EUU            5          8.74          0.26          0.51          8.00            8.49          8.86            8.98
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                 10.72          1.52
+
+                                        EUU                  9.35          1.35
+                                        ---------------------------------------
+
+
+                                CO2 Emmisions per Capita EURO and ASIA Regions 1980-1999                               5
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                            Analysis Variable : CO2 CO2 emissions (metric tons per capita)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5         11.72          0.25          0.50         11.19           11.26         11.72           12.18
+
+ EUU            5         10.22          0.19          0.43          9.73            9.84         10.22           10.59
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                 12.25          1.06
+
+                                        EUU                 10.70          0.97
+                                        ---------------------------------------
+
+
+                                CO2 Emmisions per Capita EURO and ASIA Regions 2000-2016                               6
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                            Analysis Variable : CO2 CO2 emissions (metric tons per capita)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5         13.41          0.34          0.58         12.71           13.17         13.24           13.71
+
+ EUU            5         11.70          0.26          0.51         11.08           11.46         11.57           11.94
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                 14.24          1.53
+
+                                        EUU                 12.43          1.35
+                                        ---------------------------------------
+
+
+                        Urban population (% of total population) EURO and ASIA Regions 1960-1979                       7
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : URBAN Urban population (% of total population)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5         75.20         21.88          4.68         69.00           72.40         75.80           77.69
+
+ EUU            5         65.44         16.68          4.08         60.00           63.02         66.04           67.56
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                 81.09         12.09
+
+                                        EUU                 70.58         10.58
+                                        ---------------------------------------
+
+
+                        Urban population (% of total population) EURO and ASIA Regions 1980-1999                       8
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : URBAN Urban population (% of total population)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            5         89.79         19.78          4.45         84.49           86.39         89.79           93.18
+
+ EUU            5         78.14         14.87          3.86         73.60           75.12         78.14           81.16
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                 95.08         10.59
+
+                                        EUU                 82.68          9.08
+                                        ---------------------------------------
+
+
+                                    Urban population EURO and ASIA Regions 2000-2019                                   9
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                  The MEANS Procedure
+
+                          Analysis Variable : URBAN Urban population (% of total population)
+
+                N
+ Region_Code  Obs          Mean      Variance       Std Dev       Minimum  Lower Quartile        Median  Upper Quartile
+ ----------------------------------------------------------------------------------------------------------------------
+ EAS            6        105.73         28.42          5.33         98.48          101.88        105.48          110.57
+
+ EUU            6         92.00         21.42          4.63         85.70           88.72         91.75           96.28
+ ----------------------------------------------------------------------------------------------------------------------
+
+                                        Region_Code       Maximum         Range
+                                        ---------------------------------------
+                                        EAS                112.47         13.99
+
+                                        EUU                 97.80         12.10
+                                        ---------------------------------------
+
+
+                                          EURO REGION CO2 and INCOME 1970-2016      16:23 Sunday, December 6, 2026    10
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      INCOME
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+CO2             13     10.51923     1.14288   136.75000      8.86000     12.43000  CO2 emissions (metric tons per capita)
+INCOME          13  25123.07692  2363.66729      326600  21800.00000  29000.00000  Adjusted net national income per capita (current US$)
+
+
+                                              Covariance Matrix, DF = 12
+
+                                                                                       CO2        INCOME
+
+               CO2     CO2 emissions (metric tons per capita)                        1.306      2699.019
+               INCOME  Adjusted net national income per capita (current US$)      2699.019   5586923.077
+
+
+                                       Pearson Correlation Coefficients, N = 13
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                   CO2        INCOME
+
+                   CO2                                                         1.00000       0.99912
+                   CO2 emissions (metric tons per capita)                                     <.0001
+
+                   INCOME                                                      0.99912       1.00000
+                   Adjusted net national income per capita (current US$)        <.0001
+
+                                          EURO REGION CO2 and INCOME 1970-1980      16:23 Sunday, December 6, 2026    11
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      INCOME
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+CO2              3      9.06333     0.25541    27.19000      8.86000      9.35000  CO2 emissions (metric tons per capita)
+INCOME           3  22100.00000   519.61524       66300  21800.00000  22700.00000  Adjusted net national income per capita (current US$)
+
+
+                                              Covariance Matrix, DF = 2
+
+                                                                                       CO2        INCOME
+
+               CO2     CO2 emissions (metric tons per capita)                       0.0652      129.0000
+               INCOME  Adjusted net national income per capita (current US$)      129.0000   270000.0000
+
+
+                                        Pearson Correlation Coefficients, N = 3
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                   CO2        INCOME
+
+                   CO2                                                         1.00000       0.97202
+                   CO2 emissions (metric tons per capita)                                     0.1510
+
+                   INCOME                                                      0.97202       1.00000
+                   Adjusted net national income per capita (current US$)        0.1510
+
+                                          EURO REGION CO2 and INCOME 1981-2016      16:23 Sunday, December 6, 2026    12
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      INCOME
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+CO2             10     10.95600     0.89920   109.56000      9.73000     12.43000  CO2 emissions (metric tons per capita)
+INCOME          10  26030.00000  1851.75592      260300  23600.00000  29000.00000  Adjusted net national income per capita (current US$)
+
+
+                                              Covariance Matrix, DF = 9
+
+                                                                                       CO2        INCOME
+
+               CO2     CO2 emissions (metric tons per capita)                        0.809      1662.800
+               INCOME  Adjusted net national income per capita (current US$)      1662.800   3429000.000
+
+
+                                       Pearson Correlation Coefficients, N = 10
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                   CO2        INCOME
+
+                   CO2                                                         1.00000       0.99862
+                   CO2 emissions (metric tons per capita)                                     <.0001
+
+                   INCOME                                                      0.99862       1.00000
+                   Adjusted net national income per capita (current US$)        <.0001
+
+                                          EURO REGION CO2 and URBAN 1960-2016       16:23 Sunday, December 6, 2026    13
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      URBAN
+
+
+                                                   Simple Statistics
+
+Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+CO2             15    10.21600     1.32985   153.24000     8.00000    12.43000  CO2 emissions (metric tons per capita)
+URBAN           15    78.14000    11.35723        1172    60.00000    96.28000  Urban population (% of total population)
+
+
+                                              Covariance Matrix, DF = 14
+
+                                                                                CO2         URBAN
+
+                      CO2    CO2 emissions (metric tons per capita)       1.7685114    15.0440857
+                      URBAN  Urban population (% of total population)    15.0440857   128.9865714
+
+
+                                        Pearson Correlation Coefficients, N = 15
+                                              Prob > |r| under H0: Rho=0
+
+                                                                             CO2         URBAN
+
+                          CO2                                            1.00000       0.99607
+                          CO2 emissions (metric tons per capita)                        <.0001
+
+                          URBAN                                          0.99607       1.00000
+                          Urban population (% of total population)        <.0001
+
+                                          EURO REGION CO2 and URBAN 1960-1980       16:23 Sunday, December 6, 2026    14
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      URBAN
+
+
+                                                   Simple Statistics
+
+Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+CO2              5     8.73600     0.51335    43.68000     8.00000     9.35000  CO2 emissions (metric tons per capita)
+URBAN            5    65.44000     4.08424   327.20000    60.00000    70.58000  Urban population (% of total population)
+
+
+                                              Covariance Matrix, DF = 4
+
+                                                                                CO2         URBAN
+
+                      CO2    CO2 emissions (metric tons per capita)      0.26353000    2.04110000
+                      URBAN  Urban population (% of total population)    2.04110000   16.68100000
+
+
+                                        Pearson Correlation Coefficients, N = 5
+                                              Prob > |r| under H0: Rho=0
+
+                                                                             CO2         URBAN
+
+                          CO2                                            1.00000       0.97351
+                          CO2 emissions (metric tons per capita)                        0.0052
+
+                          URBAN                                          0.97351       1.00000
+                          Urban population (% of total population)        0.0052
+
+                                          EURO REGION CO2 and URBAN 1981-2016       16:23 Sunday, December 6, 2026    15
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      URBAN
+
+
+                                                   Simple Statistics
+
+Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+CO2             10    10.95600     0.89920   109.56000     9.73000    12.43000  CO2 emissions (metric tons per capita)
+URBAN           10    84.49000     7.66966   844.90000    73.60000    96.28000  Urban population (% of total population)
+
+
+                                              Covariance Matrix, DF = 9
+
+                                                                                CO2         URBAN
+
+                      CO2    CO2 emissions (metric tons per capita)      0.80856000    6.83142222
+                      URBAN  Urban population (% of total population)    6.83142222   58.82366667
+
+
+                                        Pearson Correlation Coefficients, N = 10
+                                              Prob > |r| under H0: Rho=0
+
+                                                                             CO2         URBAN
+
+                          CO2                                            1.00000       0.99056
+                          CO2 emissions (metric tons per capita)                        <.0001
+
+                          URBAN                                          0.99056       1.00000
+                          Urban population (% of total population)        <.0001
+
+                                         EURO REGION URBAN and INCOME 1970-2018                                       16
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  URBAN    INCOME
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+URBAN           14     81.92000    10.50500        1147     66.04000     97.80000  Urban population (% of total population)
+INCOME          14  25400.00000  2496.15088      355600  21800.00000  29000.00000  Adjusted net national income per capita (current US$)
+
+
+                                              Covariance Matrix, DF = 13
+
+                                                                                     URBAN        INCOME
+
+               URBAN   Urban population (% of total population)                    110.355     26169.231
+               INCOME  Adjusted net national income per capita (current US$)     26169.231   6230769.231
+
+
+                                       Pearson Correlation Coefficients, N = 14
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                 URBAN        INCOME
+
+                   URBAN                                                       1.00000       0.99798
+                   Urban population (% of total population)                                   <.0001
+
+                   INCOME                                                      0.99798       1.00000
+                   Adjusted net national income per capita (current US$)        <.0001
+
+                                          ASIA REGION CO2 and INCOME 1970-2016      16:23 Sunday, December 6, 2026    17
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      INCOME
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+CO2             13     12.06462     1.31076   156.84000     10.19000     14.24000  CO2 emissions (metric tons per capita)
+INCOME          13  28843.07692  2712.33720      374960  24980.00000  33260.00000  Adjusted net national income per capita (current US$)
+
+
+                                              Covariance Matrix, DF = 12
+
+                                                                                       CO2        INCOME
+
+               CO2     CO2 emissions (metric tons per capita)                        1.718      3552.785
+               INCOME  Adjusted net national income per capita (current US$)      3552.785   7356773.077
+
+
+                                       Pearson Correlation Coefficients, N = 13
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                   CO2        INCOME
+
+                   CO2                                                         1.00000       0.99931
+                   CO2 emissions (metric tons per capita)                                     <.0001
+
+                   INCOME                                                      0.99931       1.00000
+                   Adjusted net national income per capita (current US$)        <.0001
+
+                                          ASIA REGION CO2 and URBAN 1960-2016       16:23 Sunday, December 6, 2026    18
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  CO2      URBAN
+
+
+                                                   Simple Statistics
+
+Variable         N        Mean     Std Dev         Sum     Minimum     Maximum  Label
+
+CO2             15    11.71800     1.52295   175.77000     9.20000    14.24000  CO2 emissions (metric tons per capita)
+URBAN           15    89.78600    13.04623        1347    69.00000   110.57000  Urban population (% of total population)
+
+
+                                              Covariance Matrix, DF = 14
+
+                                                                                CO2         URBAN
+
+                      CO2    CO2 emissions (metric tons per capita)       2.3193886    19.8087486
+                      URBAN  Urban population (% of total population)    19.8087486   170.2042400
+
+
+                                        Pearson Correlation Coefficients, N = 15
+                                              Prob > |r| under H0: Rho=0
+
+                                                                             CO2         URBAN
+
+                          CO2                                            1.00000       0.99698
+                          CO2 emissions (metric tons per capita)                        <.0001
+
+                          URBAN                                          0.99698       1.00000
+                          Urban population (% of total population)        <.0001
+
+                                         ASIA REGION URBAN and INCOME 1970-2018                                       19
+                                                                                    16:23 Sunday, December 6, 2026
+
+                                                   The CORR Procedure
+
+                                             2  Variables:  INCOME   URBAN
+
+
+                                                           Simple Statistics
+
+Variable         N         Mean     Std Dev         Sum      Minimum      Maximum  Label
+
+INCOME          14  29165.00000  2870.84482      408310  24980.00000  33350.00000  Adjusted net national income per capita (current US$)
+URBAN           14     94.13286    12.08483        1318     75.80000    112.47000  Urban population (% of total population)
+
+
+                                              Covariance Matrix, DF = 13
+
+                                                                                    INCOME         URBAN
+
+               INCOME  Adjusted net national income per capita (current US$)   8241750.000     34640.862
+               URBAN   Urban population (% of total population)                  34640.862       146.043
+
+
+                                       Pearson Correlation Coefficients, N = 14
+                                              Prob > |r| under H0: Rho=0
+
+                                                                                INCOME         URBAN
+
+                   INCOME                                                      1.00000       0.99848
+                   Adjusted net national income per capita (current US$)                      <.0001
+
+                   URBAN                                                       0.99848       1.00000
+                   Urban population (% of total population)                     <.0001

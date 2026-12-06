@@ -1,0 +1,728 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* column names with blanks, as in the original workbook */
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /* stand-in for the WorldDevelopmentIndicators.xlsx sheet: same columns, a small sample */
+7          data work.mock_wdi_raw;
+8            length 'Country Name'n $30 'Country Code'n $3 'Indicator Name'n $60 'Indicator Code'n $20;
+9            infile datalines dlm='|';
+10           input 'Country Name'n $ 'Country Code'n $ 'Indicator Name'n $ 'Indicator Code'n $ Year Value;
+11           datalines;
+108        ;
+109        run;
+NOTE: DATA WORK.MOCK_WDI_RAW
+
+NOTE: Processing inline DATALINES (96 lines)
+
+NOTE: The data set WORK.MOCK_WDI_RAW has 96 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+110        libname Project1 './';
+NOTE: Library PROJECT1 assigned path=./.
+111        data Project1.worldDI; set work.mock_wdi_raw; run;
+NOTE: DATA PROJECT1.WORLDDI
+
+
+NOTE: There were 96 observations read from the data set WORK.MOCK_WDI_RAW.
+NOTE: The data set PROJECT1.WORLDDI has 96 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112
+113        *********************************
+114        *Kelley Breeze and Daniel Cisneros
+115        *ST 513 Mini-Project 1
+116        *9/19/2022
+117        *********************************;
+118
+119
+120        *Creating a permanent library for our project data called Project1;
+121        ******************************************************************************
+122        * PROC IMPORT - Importing the dataset and creating new dataset from "Data" sheet
+123        ******************************************************************************;
+124
+125
+126        * Rename the Country Name to Region, Country Code to Region_Code, Indicator Name to Indicator_Name and
+127        * Indicator Code to Indicator_Code. Will make it easier to call on vairbles in future steps;
+128        DATA Project1.worldDI;
+129        	SET Project1.worldDI;
+130        	RENAME 	'Country Name'n = Region
+131        			'Country Code'n = Region_Code
+132        			'Indicator Name'n = Indicator_Name
+133        			'Indicator Code'n = Indicator_Code;
+134        RUN;
+NOTE: DATA PROJECT1.WORLDDI
+
+
+NOTE: There were 96 observations read from the data set PROJECT1.WORLDDI.
+NOTE: The data set PROJECT1.WORLDDI has 96 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135
+136        ***************************************************************************************************
+137        * EURO REGION
+138        ***************************************************************************************************;
+139
+140        * Select only observations where the Region_Code is EUU correponding to the European Union region
+141        * Store this as a new dataset called EUU in our Project1 Library;
+142
+143        DATA Project1.EUU;
+144        	SET Project1.worldDI;
+145        	WHERE (Region_Code = 'EUU');
+146        RUN;
+NOTE: DATA PROJECT1.EUU
+
+
+NOTE: There were 48 observations read from the data set PROJECT1.WORLDDI.
+      WHERE Region_Code='EUU';
+NOTE: The data set PROJECT1.EUU has 48 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+147
+148        **********************************************************************
+149        * Income per capita data for EURO REGION
+150        * Renaming the Value variable to INCOME and giving descriptive label
+151        *
+152        * Select only observations in our EUU dataset where the Indicator_Code is NY.ADJ.NNTY.PC.CD (correponding to the "Adjusted net national income per capita (current US$)")
+153        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EUUinc in our Project1 Library;
+154        **********************************************************************;
+155        DATA Project1.EUUinc;
+156        	SET Project1.EUU;
+157        	RENAME Value = INCOME;
+158        	LABEL Value = Adjusted net national income per capita (current US$);
+159        	WHERE Indicator_Code = 'NY.ADJ.NNTY.PC.CD';
+160        RUN;
+NOTE: DATA PROJECT1.EUUINC
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUU.
+      WHERE Indicator_Code='NY.ADJ.NNTY.PC.CD';
+NOTE: The data set PROJECT1.EUUINC has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+161
+162
+163        **********************************************************************
+164        * CO2 emissions data for EURO REGION
+165        * Renaming the Value variable to CO2 and giving descriptive label
+166        *
+167        * Select only observations in our EUU dataset where the Indicator_Code is EN.ATM.CO2E.PC (correponding to the "CO2 emissions (metric tons per capita)")
+168        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EUUCO2 in our Project1 Library;
+169        **********************************************************************;
+170        DATA Project1.EUUCO2;
+171        	SET Project1.EUU;
+172        	RENAME Value = CO2;
+173        	LABEL Value = CO2 emissions (metric tons per capita);
+174        	WHERE Indicator_Code = 'EN.ATM.CO2E.PC';
+175        RUN;
+NOTE: DATA PROJECT1.EUUCO2
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUU.
+      WHERE Indicator_Code='EN.ATM.CO2E.PC';
+NOTE: The data set PROJECT1.EUUCO2 has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+176
+177
+178        **********************************************************************
+179        * Urban Population data for EURO REGION
+180        * Renaming the Value variable to URBAN and giving descriptive label
+181        *
+182        * Select only observations in our EUU dataset where the Indicator_Code is SP.URB.TOTL.IN.ZS (correponding to the "Urban population (% of total population)")
+183        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EASurban in our Project1 Library;
+184        **********************************************************************;
+185        DATA Project1.EUUurban;
+186        	SET Project1.EUU;
+187        	RENAME Value = URBAN;
+188        	LABEL Value = Urban population (% of total population);
+189        	WHERE Indicator_Code = 'SP.URB.TOTL.IN.ZS';
+190        RUN;
+NOTE: DATA PROJECT1.EUUURBAN
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUU.
+      WHERE Indicator_Code='SP.URB.TOTL.IN.ZS';
+NOTE: The data set PROJECT1.EUUURBAN has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192        ****************************************************************************************************************
+193        *ASIA REGION
+194        ****************************************************************************************************************;
+195
+196        * Select only observations where the Region_Code is EAS correponding to the East Asia & Pacific region
+197        * Store this as a new dataset called EAS in our Project1 Library;
+198
+199        DATA Project1.EAS;
+200        	SET Project1.worldDI;
+201        	WHERE (Region_Code = 'EAS');
+202        RUN;
+NOTE: DATA PROJECT1.EAS
+
+
+NOTE: There were 48 observations read from the data set PROJECT1.WORLDDI.
+      WHERE Region_Code='EAS';
+NOTE: The data set PROJECT1.EAS has 48 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+203
+204        **********************************************************************
+205        * Income per capita data for ASIA REGION
+206        * Renaming the Value variable to INCOME and giving descriptive label
+207        *
+208        * Select only observations in our EAS dataset where the Indicator_Code is NY.ADJ.NNTY.PC.CD (correponding to the "Adjusted net national income per capita (current US$)")
+209        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EASinc in our Project1 Library;
+210        **********************************************************************;
+211        DATA Project1.EASinc;
+212        	SET Project1.EAS;
+213        	RENAME Value = INCOME;
+214        	LABEL Value = Adjusted net national income per capita (current US$);
+215        	WHERE Indicator_Code = 'NY.ADJ.NNTY.PC.CD';
+216        RUN;
+NOTE: DATA PROJECT1.EASINC
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EAS.
+      WHERE Indicator_Code='NY.ADJ.NNTY.PC.CD';
+NOTE: The data set PROJECT1.EASINC has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+217
+218
+219        **********************************************************************
+220        * CO2 emissions data for ASIA REGION
+221        * Renaming the Value variable to CO2 and giving descriptive label
+222        *
+223        * Select only observations in our EAS dataset where the Indicator_Code is EN.ATM.CO2E.PC (correponding to the "CO2 emissions (metric tons per capita)")
+224        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EASCO2 in our Project1 Library;
+225        **********************************************************************;
+226        DATA Project1.EASCO2;
+227        	SET Project1.EAS;
+228        	RENAME Value = CO2;
+229        	LABEL Value = CO2 emissions (metric tons per capita);
+230        	WHERE Indicator_Code = 'EN.ATM.CO2E.PC';
+231        RUN;
+NOTE: DATA PROJECT1.EASCO2
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EAS.
+      WHERE Indicator_Code='EN.ATM.CO2E.PC';
+NOTE: The data set PROJECT1.EASCO2 has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+232
+233
+234        **********************************************************************
+235        * Urban Population data for ASIA REGION
+236        * Renaming the Value variable to URBAN and giving descriptive label
+237        *
+238        * Select only observations in our EAS dataset where the Indicator_Code is SP.URB.TOTL.IN.ZS (correponding to the "Urban population (% of total population)")
+239        * and create a descriptive label for our "Value" variable. Store this as a new dataset called EASurban in our Project1 Library;
+240        **********************************************************************;
+241        DATA Project1.EASurban;
+242        	SET Project1.EAS;
+243        	RENAME Value = URBAN;
+244        	LABEL Value = Urban population (% of total population);
+245        	WHERE Indicator_Code = 'SP.URB.TOTL.IN.ZS';
+246        RUN;
+NOTE: DATA PROJECT1.EASURBAN
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EAS.
+      WHERE Indicator_Code='SP.URB.TOTL.IN.ZS';
+NOTE: The data set PROJECT1.EASURBAN has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+247
+248
+249        ***********************************************************************
+250        *MERGING DATASETS OF THE SAME VARIBALES FOR COMPARISON
+251        **********************************************************************;
+252        DATA Project1.MergedINC;
+253        	SET Project1.EUUinc Project1.EASinc;
+254        RUN;
+NOTE: DATA PROJECT1.MERGEDINC
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUUINC.
+NOTE: There were 16 observations read from the data set PROJECT1.EASINC.
+NOTE: The data set PROJECT1.MERGEDINC has 32 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+255
+256        DATA Project1.MergedCO2;
+257        	SET Project1.EUUCO2 Project1.EASCO2;
+258        RUN;
+NOTE: DATA PROJECT1.MERGEDCO2
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUUCO2.
+NOTE: There were 16 observations read from the data set PROJECT1.EASCO2.
+NOTE: The data set PROJECT1.MERGEDCO2 has 32 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+259
+260        DATA Project1.MergedURBAN;
+261        	SET Project1.EUUurban Project1.EASurban;
+262        RUN;
+NOTE: DATA PROJECT1.MERGEDURBAN
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUUURBAN.
+NOTE: There were 16 observations read from the data set PROJECT1.EASURBAN.
+NOTE: The data set PROJECT1.MERGEDURBAN has 32 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+263
+264
+265        **********************************************************************;
+266        PROC SGPLOT DATA = PROJECT1.MERGEDINC;
+267        	TITLE "Net Income Per Capita EURO and ASIA Regions 1970-2018";
+268        	LOESS X = YEAR Y = INCOME/
+269        						GROUP = REGION_CODE;
+270        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDINC
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+271        ******************************************************************************
+272        * PROC SGPLOT - USE MERGED DATASETS TO PLOT RELEVANT GRAPHS (SCATTER PLOTS) TO COMPARE/CONTRAST
+273        * INCOME PER CAPITA FOR EURO REGION & ASIA REGION
+274        ******************************************************************************;
+275
+276        PROC MEANS DATA = PROJECT1.MERGEDINC MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+277        	TITLE "Net Income Per Capita EURO and ASIA Regions 1970-1979";
+278        	CLASS REGION_CODE;
+279        	VAR INCOME;
+280        	WHERE (YEAR BETWEEN 1970 AND 1979);
+281        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+282
+283        PROC MEANS DATA = PROJECT1.MERGEDINC MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+284        	TITLE "Net Income Per Capita EURO and ASIA Regions 1980-1999";
+285        	CLASS REGION_CODE;
+286        	VAR INCOME;
+287        	WHERE (YEAR BETWEEN 1980 AND 1999);
+288        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+289
+290        PROC MEANS DATA = PROJECT1.MERGEDINC MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+291        	TITLE "Net Income Per Capita EURO and ASIA Regions 2000-2018";
+292        	CLASS REGION_CODE;
+293        	VAR INCOME;
+294        	WHERE (YEAR BETWEEN 2000 AND 2018);
+295        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+296        ******************************************************************************
+297        * PROC MEANS - FINDING VARIOUS DATA METRICS SUCH AS MEAN, MIN, MAX, ETC. DURING SPECIFIED TIME PERIODS
+298        * FOR NET INCOME - BOTH REGIONS
+299        ******************************************************************************;
+300
+301        PROC SGPLOT DATA = PROJECT1.MergedCO2;
+302        	TITLE "CO2 Emissions Per Capita EURO and ASIA Regions 1960-2016";
+303        	LOESS X = YEAR Y = CO2/
+304        						GROUP = REGION_CODE;
+305        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDCO2
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+306        ******************************************************************************
+307        * PROC SGPLOT - USE MERGED DATASETS TO PLOT RELEVANT GRAPHS (SCATTER PLOTS) TO COMPARE/CONTRAST
+308        * CO2 emissions data FOR EURO REGION & ASIA REGION
+309        ******************************************************************************;
+310        PROC MEANS DATA = PROJECT1.MergedCO2 MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+311        	TITLE "CO2 Emmisions per Capita EURO and ASIA Regions 1960-1979";
+312        	CLASS REGION_CODE;
+313        	VAR CO2;
+314        	WHERE (YEAR BETWEEN 1960 AND 1979);
+315        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+316
+317        PROC MEANS DATA = PROJECT1.MergedCO2 MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+318        	TITLE "CO2 Emmisions per Capita EURO and ASIA Regions 1980-1999";
+319        	CLASS REGION_CODE;
+320        	VAR CO2;
+321        	WHERE (YEAR BETWEEN 1980 AND 1999);
+322        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+323
+324        PROC MEANS DATA = PROJECT1.MergedCO2 MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+325        	TITLE "CO2 Emmisions per Capita EURO and ASIA Regions 2000-2016";
+326        	CLASS REGION_CODE;
+327        	VAR CO2;
+328        	WHERE (YEAR BETWEEN 2000 AND 2016);
+329        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+330        ******************************************************************************
+331        * PROC MEANS - FINDING VARIOUS DATA METRICS SUCH AS MEAN, MIN, MAX, ETC. DURING SPECIFIED TIME PERIODS
+332        * FOR CO2 EMISSIONS - BOTH REGIONS
+333        ******************************************************************************;
+334
+335        PROC SGPLOT DATA = PROJECT1.MergedURBAN;
+336        	TITLE "Urban Population EURO and ASIA Regions 1960-2019";
+337        	LOESS X = YEAR Y = URBAN/
+338        						GROUP = REGION_CODE;
+339        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDURBAN
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+340        ******************************************************************************
+341        * PROC SGPLOT - USE MERGED DATASETS TO PLOT RELEVANT GRAPHS (SCATTER PLOTS) TO COMPARE/CONTRAST
+342        * Urban Population data FOR EURO REGION & ASIA REGION
+343        ******************************************************************************;
+344        PROC MEANS DATA = PROJECT1.MergedURBAN MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+345        	TITLE "Urban population (% of total population) EURO and ASIA Regions 1960-1979";
+346        	CLASS REGION_CODE;
+347        	VAR URBAN;
+348        	WHERE (YEAR BETWEEN 1960 AND 1979);
+349        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+350
+351        PROC MEANS DATA = PROJECT1.MergedURBAN MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+352        	TITLE "Urban population (% of total population) EURO and ASIA Regions 1980-1999";
+353        	CLASS REGION_CODE;
+354        	VAR URBAN;
+355        	WHERE (YEAR BETWEEN 1980 AND 1999);
+356        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+357
+358        PROC MEANS DATA = PROJECT1.MergedURBAN MEAN VAR STDDEV MIN Q1 MEDIAN Q3 MAX RANGE MAXDEC = 2;
+359        	TITLE "Urban population EURO and ASIA Regions 2000-2019";
+360        	CLASS REGION_CODE;
+361        	VAR URBAN;
+362        	WHERE (YEAR BETWEEN 2000 AND 2019);
+363        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+364        ******************************************************************************
+365        * PROC MEANS - FINDING VARIOUS DATA METRICS SUCH AS MEAN, MIN, MAX, ETC. DURING SPECIFIED TIME PERIODS
+366        * FOR % URBAN - BOTH REGIONS
+367        ******************************************************************************;
+368
+369        **********************************************************************************************************************************************
+370        * CREATE DATA SET CONTAINING CO2, INCOME AND URBAN VARIABLES (WHICH WERE RENAMED IN PREVIOUS STEPS FROM THE SINGLE VALUE VARIABLE) FOR BOTH REGIONS
+371        **********************************************************************************************************************************************;
+372        DATA Project1.MergedALL;
+373        	SET Project1.MergedURBAN Project1.MERGEDCO2 Project1.mergedinc;
+374        RUN;
+NOTE: DATA PROJECT1.MERGEDALL
+
+
+NOTE: There were 32 observations read from the data set PROJECT1.MERGEDURBAN.
+NOTE: There were 32 observations read from the data set PROJECT1.MERGEDCO2.
+NOTE: There were 32 observations read from the data set PROJECT1.MERGEDINC.
+NOTE: The data set PROJECT1.MERGEDALL has 96 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+375
+376        ********************************************************
+377        * EURO REGION COMPARISONS
+378        ********************************************************;
+379        PROC SGPLOT DATA=Project1.mergedall;
+380        	TITLE "EURO REGION: CO2 Emissions Compared to Per Capita Income 1970-2016";
+381        	WHERE (YEAR BETWEEN 1970 and 2016) AND (Region_Code='EUU');
+382        	LOESS X=Year Y=CO2/
+383        		name="CO2" LINEATTRS=(color=red) MARKERATTRS=(color=red);
+384        	LOESS X=Year Y=INCOME/
+385        		y2axis name="INCOME" LINEATTRS=(color=green) MARKERATTRS=(color=green symbol=diamond);
+386        	keylegend "CO2" / title= "CO2 Axis" position=bottomleft;
+387        	keylegend "INCOME" / title="Income Axis" position=bottomright;
+388        	xaxis values=(1970 to 2020 by 5);
+389        	yaxis values=(0 to 10 by 0.5) LABELATTRS=(color=red weight=bold) VALUEATTRS=(color=red);
+390        	y2axis values=(0 to 35000 by 5000) LABELATTRS=(color=green weight=bold) VALUEATTRS=(color=green);
+391        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+392        ******************************************************************************
+393        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+394        * CO2 and Income - 1970-2016 EURO REGION
+395        ******************************************************************************;
+396
+397        PROC SGPLOT DATA=Project1.mergedall;
+398        	TITLE "EURO REGION: CO2 Emissions Compared to Percent Urban Population 1960-2016";
+399        	WHERE (YEAR BETWEEN 1960 and 2016) AND (Region_Code='EUU');
+400        	LOESS X=Year Y=CO2/
+401        		name="CO2" LINEATTRS=(color=red) MARKERATTRS=(color=red);
+402        	LOESS X=Year Y=URBAN/
+403        		y2axis name="Urban Population" LINEATTRS=(color=blue) MARKERATTRS=(color=blue symbol=triangle);
+404        	keylegend "CO2" / title= "CO2 Axis" position=bottomleft;
+405        	keylegend "Urban Population" / title="Urban Population Axis" position=bottomright;
+406        	xaxis values=(1960 to 2020 by 5);
+407        	yaxis values=(0 to 10 by 0.5) LABELATTRS=(color=red weight=bold) VALUEATTRS=(color=red);
+408        	y2axis values=(55 to 75 by 5) LABELATTRS=(color=blue weight=bold) VALUEATTRS=(color=blue);
+409        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+410        ******************************************************************************
+411        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+412        * CO2 and Urban Population 1960-2016 EURO REGION
+413        ******************************************************************************;
+414
+415        PROC SGPLOT DATA=Project1.mergedall;
+416        	TITLE "EURO REGION: Per Capita Income Compared to Percent Urban Population 1970-2016";
+417        	WHERE (YEAR BETWEEN 1970 and 2016) AND (Region_Code='EUU');
+418        	LOESS X=Year Y=INCOME/
+419        		name="INCOME" LINEATTRS=(color=green) MARKERATTRS=(color=green symbol=diamond);
+420        	LOESS X=Year Y=URBAN/
+421        		y2axis name="Urban Population" LINEATTRS=(color=blue) MARKERATTRS=(color=blue symbol=triangle);
+422        	keylegend "Urban Population" / title= "Urban Population Axis" position=bottomleft;
+423        	keylegend "INCOME" / title="Income Axis" position=bottomright;
+424        	xaxis values=(1970 to 2020 by 5);
+425        	yaxis values=(0 to 35000 by 5000) LABELATTRS=(color=green weight=bold) VALUEATTRS=(color=green) ;
+426        	y2axis values=(62 to 76 by 2) LABELATTRS=(color=blue weight=bold) VALUEATTRS=(color=blue);
+427        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+428        ******************************************************************************
+429        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+430        * Income and Urban Population 1970-2016 EURO REGION
+431        ******************************************************************************;
+432
+433        ********************************************************
+434        * ASIA REGION COMPARISONS
+435        ********************************************************;
+436        PROC SGPLOT DATA=Project1.mergedall;
+437        	TITLE "ASIA REGION: CO2 Emissions Compared to Per Capita Income 1970-2016";
+438        	WHERE (YEAR BETWEEN 1970 and 2016) AND (Region_Code='EAS');
+439        	LOESS X=Year Y=CO2/
+440        		name="CO2" LINEATTRS=(color=red) MARKERATTRS=(color=red);
+441        	LOESS X=Year Y=INCOME/
+442        		y2axis name="INCOME" LINEATTRS=(color=green) MARKERATTRS=(color=green symbol=diamond);
+443        	keylegend "CO2" / title= "CO2 Axis" position=bottomleft;
+444        	keylegend "INCOME" / title="Income Axis" position=bottomright;
+445        	xaxis values=(1970 to 2020 by 5);
+446        	yaxis values=(0 to 6.5 by 0.5) LABELATTRS=(color=red weight=bold) VALUEATTRS=(color=red);
+447        	y2axis values=(0 to 8000 by 500) LABELATTRS=(color=green weight=bold) VALUEATTRS=(color=green);
+448        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+449        ******************************************************************************
+450        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+451        * CO2 and Income 190-2016 ASIA REGION
+452        ******************************************************************************;
+453
+454        PROC SGPLOT DATA=Project1.mergedall;
+455        	TITLE "ASIA REGION: CO2 Emissions Compared to Percent Urban Population 1960-2016";
+456        	WHERE (YEAR BETWEEN 1960 and 2016) AND (Region_Code='EAS');
+457        	LOESS X=Year Y=CO2/
+458        		name="CO2" LINEATTRS=(color=red) MARKERATTRS=(color=red);
+459        	LOESS X=Year Y=URBAN/
+460        		y2axis name="Urban Population" LINEATTRS=(color=blue) MARKERATTRS=(color=blue symbol=triangle);
+461        	keylegend "CO2" / title= "CO2 Axis" position=bottomleft;
+462        	keylegend "Urban Population" / title="Urban Population Axis" position=bottomright;
+463        	xaxis values=(1960 to 2020 by 5);
+464        	yaxis values=(0 to 10 by 0.5) LABELATTRS=(color=red weight=bold) VALUEATTRS=(color=red);
+465        	y2axis values=(20 to 65 by 5) LABELATTRS=(color=blue weight=bold) VALUEATTRS=(color=blue);
+466        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot7.svg
+467        ******************************************************************************
+468        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+469        * CO2 and Urban Population 1960-2016 ASIA REGION
+470        ******************************************************************************;
+471
+472        PROC SGPLOT DATA=Project1.mergedall;
+473        	TITLE "ASIA REGION: Percent Urban Population Compared to Per Capita Income 1970-2016";
+474        	WHERE (YEAR BETWEEN 1970 and 2016) AND (Region_Code='EAS');
+475        	LOESS X=Year Y=URBAN/
+476        		name="Urban Population" LINEATTRS=(color=blue) MARKERATTRS=(color=blue symbol=triangle);
+477        	LOESS X=Year Y=INCOME/
+478        		y2axis name="INCOME" LINEATTRS=(color=green) MARKERATTRS=(color=green symbol=diamond);
+479        	keylegend "Urban Population" / title= "Urban Population Axis" position=bottomleft;
+480        	keylegend "INCOME" / title="Income Axis" position=bottomright;
+481        	xaxis values=(1970 to 2020 by 5);
+482        	yaxis values=(20 to 65 by 5) LABELATTRS=(color=blue weight=bold) VALUEATTRS=(color=blue);
+483        	y2axis values=(0 to 8000 by 500) LABELATTRS=(color=green weight=bold) VALUEATTRS=(color=green);
+484        RUN;
+NOTE: PROC SGPLOT data=PROJECT1.MERGEDALL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot8.svg
+485        ******************************************************************************
+486        * PROC SGPLOT - CREATE SCATTER PLOT TO COMPARE/CONTRAST - CHANGE GRAPH FEATURES TO DISTINGUISH VARIABLES
+487        * Income and Urban Population 1970-2016 ASIA REGION
+488        ******************************************************************************;
+489
+490
+491
+492        ******************************************************************************************************************************
+493        *CORRELATION ANALYSIS
+494        *******************************************************************************************************************************;
+495
+496        ****************************************************************************
+497        * EURO REGION
+498        * MERGING EXISTING EUU DATASETS BY YEAR TO PERFORM CORRELATION ANALYSIS ON VARIABLES
+499        ****************************************************************************;
+500        DATA Project1.EUUall;
+501        	MERGE Project1.EUUCO2 Project1.EUUINC Project1.EUUURBAN;
+502        	BY Year;
+503        RUN;
+NOTE: DATA PROJECT1.EUUALL
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EUUCO2.
+NOTE: There were 16 observations read from the data set PROJECT1.EUUINC.
+NOTE: There were 16 observations read from the data set PROJECT1.EUUURBAN.
+NOTE: The data set PROJECT1.EUUALL has 16 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+504
+505        *************************************************;
+506        PROC CORR DATA = PROJECT1.EUUall COV;
+507        		TITLE "EURO REGION CO2 and INCOME 1970-2016";
+508        		WHERE (YEAR BETWEEN 1970 and 2016);
+509        		VAR CO2 Income;
+510        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+511        *************************************************
+512        * PROC CORR - Looking at correlation b/w CO2 and Income YEARS 1970-2016 IN EURO REGION
+513        *************************************************;
+514
+515        PROC CORR DATA = PROJECT1.EUUall COV;
+516        		TITLE "EURO REGION CO2 and INCOME 1970-1980";
+517        		WHERE (YEAR BETWEEN 1970 and 1980);
+518        		VAR CO2 Income;
+519        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+520        *************************************************
+521        * PROC CORR - Looking at correlation b/w CO2 and Income YEARS 1970-1980 IN EURO REGION
+522        *************************************************;
+523
+524        PROC CORR DATA = PROJECT1.EUUall COV;
+525        		TITLE "EURO REGION CO2 and INCOME 1981-2016";
+526        		WHERE (YEAR BETWEEN 1981 and 2016);
+527        		VAR CO2 Income;
+528        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+529        *************************************************
+530        * PROC CORR - Looking at correlation b/w CO2 and Income YEARS 1991-2016 IN EURO REGION
+531        *************************************************;
+532
+533        PROC CORR DATA = PROJECT1.EUUall COV;
+534        		TITLE "EURO REGION CO2 and URBAN 1960-2016";
+535        		WHERE (YEAR BETWEEN 1960 and 2016);
+536        		VAR CO2 URBAN;
+537        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+538        *************************************************
+539        * PROC CORR - Looking at correlation b/w CO2 and URBAN YEARS 1960-2016 IN EURO REGION
+540        *************************************************;
+541
+542        PROC CORR DATA = PROJECT1.EUUall COV;
+543        		TITLE "EURO REGION CO2 and URBAN 1960-1980";
+544        		WHERE (YEAR BETWEEN 1960 and 1980);
+545        		VAR CO2 URBAN;
+546        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+547        *************************************************
+548        * PROC CORR - Looking at correlation b/w CO2 and URBAN YEARS 1960-1980 IN EURO REGION
+549        *************************************************;
+550
+551        PROC CORR DATA = PROJECT1.EUUall COV;
+552        		TITLE "EURO REGION CO2 and URBAN 1981-2016";
+553        		WHERE (YEAR BETWEEN 1981 and 2016);
+554        		VAR CO2 URBAN;
+555        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+556        *************************************************
+557        * PROC CORR - Looking at correlation b/w CO2 and URBAN YEARS 1981-2016 IN EURO REGION
+558        *************************************************;
+559
+560        PROC CORR DATA = PROJECT1.EUUall COV;
+561        		TITLE "EURO REGION URBAN and INCOME 1970-2018";
+562        		WHERE (YEAR BETWEEN 1970 and 2018);
+563        		VAR URBAN Income;
+564        RUN;
+NOTE: PROC CORR data=PROJECT1.EUUALL
+
+565        *************************************************
+566        * PROC CORR - Looking at correlation b/w URBAN and INCOME YEARS 1970-2016 IN EURO REGION
+567        *************************************************;
+568
+569        ****************************************************************************
+570        * EAST ASIA & PACIFIC REGION
+571        * MERGING EXISTING EAS DATASETS BY YEAR TO PERFORM CORRELATION ANALYSIS ON VARIABLES
+572        ****************************************************************************;
+573        DATA Project1.EASall;
+574        	MERGE Project1.EASCO2 Project1.EASINC Project1.EASURBAN;
+575        	BY Year;
+576        RUN;
+NOTE: DATA PROJECT1.EASALL
+
+
+NOTE: There were 16 observations read from the data set PROJECT1.EASCO2.
+NOTE: There were 16 observations read from the data set PROJECT1.EASINC.
+NOTE: There were 16 observations read from the data set PROJECT1.EASURBAN.
+NOTE: The data set PROJECT1.EASALL has 16 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+577
+578        PROC CORR DATA = PROJECT1.EASall COV;
+579        		TITLE "ASIA REGION CO2 and INCOME 1970-2016";
+580        		WHERE (YEAR BETWEEN 1970 and 2016);
+581        		VAR CO2 Income;
+582        RUN;
+NOTE: PROC CORR data=PROJECT1.EASALL
+
+583        *************************************************
+584        * PROC CORR - Looking at correlation b/w CO2 and INCOME YEARS 1970-2016 IN ASIA REGION
+585        *************************************************;
+586
+587        PROC CORR DATA = PROJECT1.EASall COV;
+588        		TITLE "ASIA REGION CO2 and URBAN 1960-2016";
+589        		WHERE (YEAR BETWEEN 1960 and 2016);
+590        		VAR CO2 Urban;
+591        RUN;
+NOTE: PROC CORR data=PROJECT1.EASALL
+
+592        *************************************************
+593        * PROC CORR - Looking at correlation b/w URBAN and CO2 YEARS 1960-2016 IN ASIA REGION
+594        *************************************************;
+595
+596        PROC CORR DATA = PROJECT1.EASall COV;
+597        		TITLE "ASIA REGION URBAN and INCOME 1970-2018";
+598        		WHERE (YEAR BETWEEN 1970 and 2018);
+599        		VAR Income Urban;
+600        RUN;
+NOTE: PROC CORR data=PROJECT1.EASALL
+
+601        *************************************************
+602        * PROC CORR - Looking at correlation b/w URBAN and INCOME YEARS 1970-2018 IN ASIA REGION
+603        *************************************************;
