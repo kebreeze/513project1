@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_income_co2_regions",
+  "source_file": "IncomeAndCO2.sas",
+  "source_blob_sha": "31551604d0eb5a85038ef4c210f2ee5191c0134a",
+  "source_commit": "6801b3aabe613c9564a0f78c8412d8108f4f16fa",
+  "notes": "Per-region income, CO2 and urban-population tables and SGPLOT regressions (EUU, EAS, HIC, LMC); PROC IMPORT of the workbook replaced by a 96-row inline sample with the same columns, LIBNAME pointed at the working directory"
+}

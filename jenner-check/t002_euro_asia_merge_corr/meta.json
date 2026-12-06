@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_euro_asia_merge_corr",
+  "source_file": "513Project1BreezeCisneros.sas",
+  "source_blob_sha": "7fab6b67e3bb61af07f54eea8fb65a81b31e364b",
+  "source_commit": "6801b3aabe613c9564a0f78c8412d8108f4f16fa",
+  "notes": "EUU/EAS comparison: merged datasets, LOESS plots, PROC MEANS by region and PROC CORR on CO2/income/urban; PROC IMPORT replaced by a 96-row inline sample with the same columns"
+}

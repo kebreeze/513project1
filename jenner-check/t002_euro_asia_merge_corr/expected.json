@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-06T16:23:46.979312Z",
+  "_captured_run_id": "r_5c3c98136057496b97cdc5b4deac63c4",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set PROJECT1.WORLDDI has 96 observations and 6 variables.",
+    "NOTE: The data set PROJECT1.EUU has 48 observations and 6 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
